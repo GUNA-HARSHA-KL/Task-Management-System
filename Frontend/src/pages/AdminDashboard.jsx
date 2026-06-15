@@ -30,24 +30,14 @@ export function AdminDashboard() {
 
   async function handleDeleteUser(id) {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
+
     try {
       await api.delete(`/users/${id}`);
       setUsers(users.filter((u) => u.id !== id));
       showSuccess("User deleted");
-      loadData(); // Refresh stats
-    } catch (err) {
-      showError(err.message || "Failed to delete user");
-    }
-  }
-
-  async function handleRoleChange(id, currentRole) {
-    const newRole = currentRole === "ADMIN" ? "1" : "2"; // 1 = USER, 2 = ADMIN
-    try {
-      await api.put(`/users/${id}`, { role: newRole });
-      showSuccess(`Role updated to ${newRole === "2" ? "ADMIN" : "USER"}`);
       loadData();
     } catch (err) {
-      showError(err.message || "Failed to change role");
+      showError(err.message || "Failed to delete user");
     }
   }
 
@@ -56,6 +46,7 @@ export function AdminDashboard() {
   return (
     <div className="container mt-4">
       <h2 className="mb-4">Admin Dashboard</h2>
+
       <div className="row mb-5">
         <div className="col-md-3">
           <div className="card text-center bg-primary text-white">
@@ -65,6 +56,7 @@ export function AdminDashboard() {
             </div>
           </div>
         </div>
+
         <div className="col-md-3">
           <div className="card text-center bg-success text-white">
             <div className="card-body">
@@ -73,6 +65,7 @@ export function AdminDashboard() {
             </div>
           </div>
         </div>
+
         <div className="col-md-3">
           <div className="card text-center bg-info text-white">
             <div className="card-body">
@@ -81,6 +74,7 @@ export function AdminDashboard() {
             </div>
           </div>
         </div>
+
         <div className="col-md-3">
           <div className="card text-center bg-warning text-dark">
             <div className="card-body">
@@ -92,6 +86,7 @@ export function AdminDashboard() {
       </div>
 
       <h4>User Management</h4>
+
       <table className="table table-bordered table-striped mt-3">
         <thead>
           <tr>
@@ -102,6 +97,7 @@ export function AdminDashboard() {
             <th>Actions</th>
           </tr>
         </thead>
+
         <tbody>
           {users.map((u) => (
             <tr key={u.id}>
@@ -109,17 +105,16 @@ export function AdminDashboard() {
               <td>{u.username}</td>
               <td>{u.email}</td>
               <td>
-                <span className={`badge bg-${u.role === "ADMIN" ? "danger" : "secondary"}`}>
+                <span
+                  className={`badge bg-${
+                    u.role === "ADMIN" ? "danger" : "secondary"
+                  }`}
+                >
                   {u.role}
                 </span>
               </td>
+
               <td>
-                <button
-                  className="btn btn-sm btn-outline-primary me-2"
-                  onClick={() => handleRoleChange(u.id, u.role)}
-                >
-                  Toggle Role
-                </button>
                 <button
                   className="btn btn-sm btn-outline-danger"
                   onClick={() => handleDeleteUser(u.id)}
@@ -129,9 +124,12 @@ export function AdminDashboard() {
               </td>
             </tr>
           ))}
+
           {users.length === 0 && (
             <tr>
-              <td colSpan="5" className="text-center">No users found.</td>
+              <td colSpan="5" className="text-center">
+                No users found.
+              </td>
             </tr>
           )}
         </tbody>
