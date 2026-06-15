@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "name": "app.cors",
+      "type": "com.forum.config.CorsProperties",
+      "sourceType": "com.forum.config.CorsProperties"
+    },
+    {
+      "name": "app.jwt",
+      "type": "com.forum.config.JwtProperties",
+      "sourceType": "com.forum.config.JwtProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "app.cors.allowed-origins",
+      "type": "java.util.List<java.lang.String>",
+      "description": "Allowed frontend origins for CORS."
+    },
+    {
+      "name": "app.jwt.secret",
+      "type": "java.lang.String",
+      "description": "JWT signing secret used by the application."
+    },
+    {
+      "name": "app.jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "JWT expiration time in milliseconds."
+    }
+  ]
+}
